@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairos SRE Proposal | JA-085997</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#0B1420;
+    --bg-panel:#121F33;
+    --bg-panel2:#16233A;
+    --accent-green:#3ECF8E;
+    --accent-amber:#F5A623;
+    --text-main:#EAF1F8;
+    --text-sub:#7C93AC;
+    --line:#24374F;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg-deep);
+    color:var(--text-main);
+    font-family:'Noto Sans JP', sans-serif;
+    line-height:1.8;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.brand{
+    font-family:'Space Grotesk', 'Noto Sans JP', sans-serif;
+    letter-spacing:0.02em;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,20,32,0.85);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  header .wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 24px;
+  }
+  .brand{font-size:20px;font-weight:700;color:var(--text-main);display:flex;align-items:center;gap:8px;}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent-green);box-shadow:0 0 12px var(--accent-green);}
+  .job-id{font-size:12px;color:var(--text-sub);letter-spacing:0.05em;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    padding:100px 0 90px;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(62,207,142,0.08), transparent 40%),
+      radial-gradient(circle at 85% 75%, rgba(245,166,35,0.06), transparent 45%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 48px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 48px);
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.2fr 0.8fr;
+    gap:60px;
+    align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;color:var(--accent-green);
+    border:1px solid rgba(62,207,142,0.4);
+    padding:6px 14px;border-radius:20px;
+    background:rgba(62,207,142,0.06);
+    margin-bottom:24px;
+  }
+  .eyebrow::before{content:'●';font-size:8px;}
+  .hero h1{
+    font-size:44px;
+    font-weight:700;
+    line-height:1.5;
+    color:var(--text-main);
+    margin-bottom:22px;
+  }
+  .hero h1 span{color:var(--accent-green);}
+  .hero p.lead{
+    font-size:15px;
+    color:var(--text-sub);
+    max-width:520px;
+    margin-bottom:32px;
+  }
+  .hero-meta{display:flex;gap:28px;flex-wrap:wrap;}
+  .hero-meta .item{font-size:13px;color:var(--text-sub);}
+  .hero-meta .item b{display:block;color:var(--text-main);font-size:18px;font-family:'Space Grotesk';}
+
+  /* gauge */
+  .gauge-wrap{display:flex;flex-direction:column;align-items:center;gap:18px;}
+  .gauge{
+    width:230px;height:230px;border-radius:50%;
+    background:conic-gradient(var(--accent-green) 0% 99.4%, var(--line) 99.4% 100%);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 60px rgba(62,207,142,0.15);
+  }
+  .gauge-inner{
+    width:178px;height:178px;border-radius:50%;
+    background:var(--bg-deep);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    border:1px solid var(--line);
+  }
+  .gauge-inner .num{font-family:'Space Grotesk';font-size:34px;font-weight:700;color:var(--accent-green);}
+  .gauge-inner .label{font-size:11px;color:var(--text-sub);letter-spacing:0.1em;margin-top:6px;}
+  .gauge-caption{font-size:12px;color:var(--text-sub);text-align:center;}
+
+  /* section common */
+  section{padding:90px 0;}
+  .section-head{margin-bottom:48px;}
+  .section-tag{font-size:12px;color:var(--accent-amber);letter-spacing:0.15em;margin-bottom:10px;}
+  .section-head h2{font-size:30px;color:var(--text-main);font-weight:700;}
+  .section-head p{color:var(--text-sub);margin-top:14px;max-width:600px;font-size:14px;}
+
+  /* ---------- understanding ---------- */
+  .understanding{background:linear-gradient(180deg, var(--bg-deep), var(--bg-panel));border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .panel-quote{
+    position:relative;
+    background:var(--bg-panel2);
+    border:1px solid var(--line);
+    border-left:3px solid var(--accent-green);
+    border-radius:6px;
+    padding:32px 36px;
+    margin-bottom:40px;
+  }
+  .panel-quote p{font-size:16px;color:var(--text-main);}
+  .panel-quote .src{margin-top:14px;font-size:12px;color:var(--text-sub);}
+  .dual-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+  }
+  .dual-card{
+    background:var(--bg-panel2);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:26px 24px;
+  }
+  .dual-card .tag{font-size:11px;color:var(--accent-amber);letter-spacing:0.1em;margin-bottom:12px;}
+  .dual-card h3{font-size:17px;margin-bottom:10px;color:var(--text-main);}
+  .dual-card p{font-size:13.5px;color:var(--text-sub);}
+
+  /* ---------- value cards ---------- */
+  .value-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:22px;
+  }
+  .value-card{
+    background:linear-gradient(160deg, var(--bg-panel2), var(--bg-panel));
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:28px 24px;
+    position:relative;
+    transition:transform .25s ease, border-color .25s ease;
+  }
+  .value-card:hover{transform:translateY(-4px);border-color:var(--accent-green);}
+  .value-card .idx{
+    font-family:'Space Grotesk';
+    font-size:12px;color:var(--accent-green);
+    border:1px solid rgba(62,207,142,0.4);
+    width:28px;height:28px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:18px;
+  }
+  .value-card h3{font-size:16.5px;margin-bottom:10px;}
+  .value-card p{font-size:13px;color:var(--text-sub);}
+
+  /* ---------- schedule ---------- */
+  .timeline{position:relative;padding-left:36px;}
+  .timeline::before{
+    content:'';position:absolute;left:9px;top:6px;bottom:6px;width:2px;
+    background:linear-gradient(180deg, var(--accent-green), var(--line));
+  }
+  .t-item{position:relative;margin-bottom:40px;}
+  .t-item:last-child{margin-bottom:0;}
+  .t-item::before{
+    content:'';position:absolute;left:-36px;top:4px;
+    width:20px;height:20px;border-radius:50%;
+    background:var(--bg-deep);
+    border:2px solid var(--accent-green);
+  }
+  .t-item .t-week{font-size:11px;color:var(--accent-amber);letter-spacing:0.1em;margin-bottom:6px;}
+  .t-item h3{font-size:17px;margin-bottom:8px;}
+  .t-item p{font-size:13.5px;color:var(--text-sub);max-width:600px;}
+
+  /* ---------- closing ---------- */
+  .closing{
+    background:
+      radial-gradient(circle at 50% 0%, rgba(62,207,142,0.1), transparent 60%),
+      var(--bg-panel);
+    border-top:1px solid var(--line);
+    text-align:center;
+  }
+  .closing h2{font-size:30px;margin-bottom:18px;}
+  .closing p{color:var(--text-sub);font-size:14px;max-width:520px;margin:0 auto 36px;}
+  .cta-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .btn{
+    display:inline-block;padding:14px 32px;border-radius:6px;
+    font-size:14px;font-weight:700;font-family:'Space Grotesk';
+    letter-spacing:0.03em;
+  }
+  .btn-primary{background:var(--accent-green);color:#08150F;}
+  .btn-outline{border:1px solid var(--text-sub);color:var(--text-main);}
+  footer{padding:28px 0;text-align:center;font-size:12px;color:var(--text-sub);border-top:1px solid var(--line);}
+
+  /* status badge row for hero */
+  .badge-row{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap;}
+  .badge{
+    font-size:11px;color:var(--text-sub);
+    border:1px solid var(--line);
+    padding:5px 12px;border-radius:20px;
+    display:flex;align-items:center;gap:6px;
+  }
+  .badge span{width:6px;height:6px;border-radius:50%;background:var(--accent-green);}
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero{padding:70px 0 60px;}
+    .hero h1{font-size:30px;}
+    .dual-grid{grid-template-columns:1fr;}
+    .value-grid{grid-template-columns:1fr;}
+    .section-head h2{font-size:24px;}
+    .gauge{width:190px;height:190px;}
+    .gauge-inner{width:145px;height:145px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>Kairos</div>
+    <div class="job-id">JOB ID: JA-085997</div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">PROPOSAL FROM KAIROS</div>
+      <h1>止まらないEC、<br>崩れない管理画面。<br><span>その「当たり前」を支える設計。</span></h1>
+      <p class="lead">クラウドワークス テック様が募集される【SRE】ECサイト及び社内管理画面の運用案件に対し、Web制作・システム開発チーム Kairosより体制構築のご提案をお送りします。</p>
+      <div class="hero-meta">
+        <div class="item"><b>500〜1,000<small style="font-size:12px;">千円</small></b>想定予算レンジ</div>
+        <div class="item"><b>160h/月</b>稼働イメージ</div>
+        <div class="item"><b>Full Remote</b>勤務形態</div>
+      </div>
+      <div class="badge-row">
+        <div class="badge"><span></span>EC事業を止めない監視設計</div>
+        <div class="badge"><span></span>管理画面の安定運用</div>
+        <div class="badge"><span></span>継続契約を前提とした体制</div>
+      </div>
+    </div>
+    <div class="gauge-wrap">
+      <div class="gauge">
+        <div class="gauge-inner">
+          <div class="num">99.4%</div>
+          <div class="label">TARGET UPTIME</div>
+        </div>
+      </div>
+      <div class="gauge-caption">ユーザーの目に触れる場所も、<br>裏側の管理画面も、同じ基準で。</div>
+    </div>
+  </div>
+</section>
+
+<section class="understanding">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">UNDERSTANDING THE REQUEST</div>
+      <h2>この募集を、私たちはこう読み解いています</h2>
+    </div>
+
+    <div class="panel-quote">
+      <p>「ECサイト」と「社内管理画面」という、性質の異なる2つの面を、同じSREの目線で見られる人材を求めている——それが今回の募集の核心だと考えています。売上に直結する表側と、業務の生産性を支える裏側。どちらかに偏らず、両方の異常検知・障害対応・改善サイクルを回せる体制が必要です。</p>
+      <div class="src">— JA-085997 募集内容より読み取ったKairosの理解</div>
+    </div>
+
+    <div class="dual-grid">
+      <div class="dual-card">
+        <div class="tag">FACING THE CUSTOMER</div>
+        <h3>EC サイト側の課題</h3>
+        <p>購入導線が止まれば即座に売上損失につながります。ピーク時のアクセス負荷、決済連携の信頼性、レイテンシの監視など、「気づく前に防ぐ」運用が求められています。</p>
+      </div>
+      <div class="dual-card">
+        <div class="tag">FACING THE OPERATION</div>
+        <h3>社内管理画面側の課題</h3>
+        <p>直接の売上には見えにくいものの、止まれば現場業務が滞ります。優先度をどう扱うか、限られた稼働時間（160h/月）でどう両立させるかが運用設計の鍵になります。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="values">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">WHAT KAIROS CAN DELIVER</div>
+      <h2>Kairosが提供できる価値</h2>
+      <p>1〜2年程度の実務経験を前提とした募集であることを踏まえ、個人の経験に依存しない「チームで支える運用」の仕組みをご提案します。</p>
+    </div>
+
+    <div class="value-grid">
+      <div class="value-card">
+        <div class="idx">01</div>
+        <h3>監視・アラート設計の型化</h3>
+        <p>EC/管理画面それぞれの重要指標（SLI/SLO）を定義し、誤検知を減らしたアラート設計を構築。夜間対応の負担を減らします。</p>
+      </div>
+      <div class="value-card">
+        <div class="idx">02</div>
+        <h3>インシデント対応フローの整備</h3>
+        <p>障害発生から復旧・振り返り（ポストモーテム）までの一連の流れをテンプレート化し、対応品質を個人差なく保ちます。</p>
+      </div>
+      <div class="value-card">
+        <div class="idx">03</div>
+        <h3>IaC・自動化による運用負荷削減</h3>
+        <p>手作業のデプロイ・設定変更を自動化し、160時間という限られた稼働時間の中でも改善に時間を回せる状態を作ります。</p>
+      </div>
+      <div class="value-card">
+        <div class="idx">04</div>
+        <h3>ナレッジのドキュメント化</h3>
+        <p>個人の暗黙知に依存しない運用ドキュメントを整備し、継続更新される契約形態にもスムーズに対応できる体制を作ります。</p>
+      </div>
+      <div class="value-card">
+        <div class="idx">05</div>
+        <h3>フルリモート前提のコミュニケーション設計</h3>
+        <p>非同期報告・定例レビューの仕組みを設計し、リモート環境でも状況が正しく共有される運用にします。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="schedule" style="background:var(--bg-panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">HOW WE PROCEED</div>
+      <h2>進め方のイメージ</h2>
+      <p>まずは小さく現状を可視化し、継続更新を前提とした運用体制へ段階的に移行します。</p>
+    </div>
+
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-week">WEEK 1</div>
+        <h3>現状ヒアリング・診断</h3>
+        <p>ECサイト・社内管理画面それぞれの現行インフラ、監視状況、過去の障害傾向を確認し、優先度を整理します。</p>
+      </div>
+      <div class="t-item">
+        <div class="t-week">WEEK 2-3</div>
+        <h3>SLI/SLO・監視設計</h3>
+        <p>重要指標を定義し、アラート閾値・通知ルートを設計。既存の監視ツールとの連携方法を確定します。</p>
+      </div>
+      <div class="t-item">
+        <div class="t-week">WEEK 4-6</div>
+        <h3>自動化・ドキュメント整備</h3>
+        <p>反復作業の自動化と運用ドキュメントの整備を並行して進め、対応の再現性を高めます。</p>
+      </div>
+      <div class="t-item">
+        <div class="t-week">MONTHLY</div>
+        <h3>継続運用・改善サイクル</h3>
+        <p>月次で振り返りを行い、160時間の稼働配分を見直しながら、双方合意のもと継続更新していく体制を維持します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <h2>「気づいたら直っていた」を、仕組みにします。</h2>
+    <p>まずは現状の構成や課題感について、簡単な30分程度のお打ち合わせからお願いできますでしょうか。Kairosより、体制案とお見積りをご提示いたします。</p>
+    <div class="cta-row">
+      <a href="#" class="btn btn-primary">Kairosに相談する</a>
+      <a href="#" class="btn btn-outline">案件詳細を見る</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Proposal by Kairos — Web制作・システム開発チーム ／ 対象案件：JA-085997（クラウドワークス テック）
+</footer>
+
+</body>
+</html>
